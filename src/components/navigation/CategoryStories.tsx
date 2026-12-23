@@ -77,24 +77,18 @@ export function CategoryStories({
                 transition={{ type: "spring", stiffness: 450, damping: 24 }}
                 className="relative"
               >
-                {/* Double Red Active Ring & Subtle Glow */}
+                {/* Single Red Active Ring & Subtle Glow */}
                 {isActive ? (
                   <motion.span
-                    layoutId={`${layoutIdPrefix}-double-ring`}
+                    layoutId={`${layoutIdPrefix}-single-ring`}
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-[5px] rounded-full border-2 border-[#ED101C] shadow-[0_0_16px_rgba(237,16,28,0.28)]"
+                    className="pointer-events-none absolute -inset-[3px] rounded-full border-[3px] border-[#ED101C] shadow-[0_0_16px_rgba(237,16,28,0.28)]"
                   />
                 ) : null}
 
                 {/* Main White-bordered Circular Photo */}
-                <div
-                  className={`relative h-[68px] w-[68px] overflow-hidden rounded-full border-[3.5px] bg-brand-light-grey shadow-[0_10px_24px_rgba(37,37,37,0.16)] sm:h-[82px] sm:w-[82px] md:h-[104px] md:w-[104px] lg:h-[118px] lg:w-[118px] ${
-                    isActive
-                      ? "border-brand-white ring-2 ring-[#ED101C]"
-                      : "border-brand-white"
-                  }`}
-                >
+                <div className="relative h-[68px] w-[68px] overflow-hidden rounded-full border-[3.5px] border-brand-white bg-brand-light-grey shadow-[0_10px_24px_rgba(37,37,37,0.16)] sm:h-[82px] sm:w-[82px] md:h-[104px] md:w-[104px] lg:h-[118px] lg:w-[118px]">
                   <Image
                     src={cat.image}
                     alt={cat.alt}

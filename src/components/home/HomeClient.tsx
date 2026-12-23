@@ -132,7 +132,7 @@ export function HomeClient({
           <div className="relative order-1 aspect-[16/10] w-full overflow-hidden bg-brand-white md:order-2 md:col-span-6 md:aspect-[4/3] lg:col-span-7 lg:aspect-[16/10]">
             <Image
               src="/images/hero-kitchen.jpg"
-              alt="Minimalist modern kitchen counter featuring PEPPABLOCK everyday essentials"
+              alt="Minimalist modern kitchen counter featuring Kaayaa everyday essentials"
               fill
               priority
               sizes="(max-width: 768px) 100vw, 58vw"
@@ -342,7 +342,7 @@ export function HomeClient({
           <div className="relative aspect-[16/10] w-full overflow-hidden">
             <Image
               src="/images/promo-collection.jpg"
-              alt="Overhead flat-lay of PEPPABLOCK home and kitchen collection"
+              alt="Overhead flat-lay of Kaayaa home and kitchen collection"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"

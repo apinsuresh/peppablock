@@ -4,7 +4,7 @@ import { PolicyPageLayout } from "@/components/layout/PolicyPageLayout";
 
 export const metadata: Metadata = {
   title: "Shipping Policy",
-  description: "Delivery timelines, fees, and tracking details for PEPPABLOCK orders.",
+  description: "Delivery timelines, fees, and tracking details for Kaayaa orders.",
 };
 
 export default function ShippingPolicyPage() {

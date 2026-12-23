@@ -28,7 +28,7 @@ export async function generateMetadata({
     title: product.title,
     description: product.subtitle,
     openGraph: {
-      title: `${product.title} | PEPPABLOCK`,
+      title: `${product.title} | Kaayaa`,
       description: product.subtitle,
       images: product.images[0]?.url ? [{ url: product.images[0].url }] : [],
     },

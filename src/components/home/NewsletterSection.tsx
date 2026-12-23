@@ -31,7 +31,7 @@ export function NewsletterSection() {
         {submitted ? (
           <div className="mx-auto mt-6 inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-light-grey px-5 py-3 text-sm font-medium text-brand-charcoal">
             <CheckCircle2 className="h-4 w-4 text-brand-red" />
-            <span>You&apos;re on the list. Welcome to PEPPABLOCK.</span>
+            <span>You&apos;re on the list. Welcome to Kaayaa.</span>
           </div>
         ) : (
           <form

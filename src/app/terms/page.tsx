@@ -4,7 +4,7 @@ import { PolicyPageLayout } from "@/components/layout/PolicyPageLayout";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms of use governing the PEPPABLOCK online store.",
+  description: "Terms of use governing the Kaayaa online store.",
 };
 
 export default function TermsPage() {
@@ -16,7 +16,7 @@ export default function TermsPage() {
       sections={[
         {
           heading: "1. General Use",
-          body: "By browsing and using the PEPPABLOCK website, you agree to comply with these terms. All product visuals, copy, and branding remain the property of PEPPABLOCK.",
+          body: "By browsing and using the Kaayaa website, you agree to comply with these terms. All product visuals, copy, and branding remain the property of Kaayaa.",
         },
         {
           heading: "2. Pricing & Availability",

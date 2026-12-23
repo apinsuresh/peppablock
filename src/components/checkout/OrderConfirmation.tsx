@@ -47,7 +47,7 @@ export function OrderConfirmation({
 
         <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-brand-charcoal md:text-3xl">
           {confirmed
-            ? "Thank you for shopping with PEPPABLOCK."
+            ? "Thank you for shopping with Kaayaa."
             : "No confirmed order found yet."}
         </h1>
 

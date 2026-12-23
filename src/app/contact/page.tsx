@@ -42,7 +42,7 @@ export default function ContactPage() {
             <div>
               <h2 className="text-sm font-bold text-brand-charcoal">Email</h2>
               <p className="mt-0.5 text-sm text-brand-grey">
-                hello@peppablock.in
+                hello@kaayaa.in
               </p>
             </div>
           </div>

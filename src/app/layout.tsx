@@ -17,16 +17,16 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://peppablock.in"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://kaayaa.in"
   ),
   title: {
-    default: "PEPPABLOCK — Everyday Essentials. Better Living.",
-    template: "%s | PEPPABLOCK",
+    default: "Kaayaa — Everyday Essentials. Better Living.",
+    template: "%s | Kaayaa",
   },
   description:
-    "Discover thoughtfully selected home, kitchen, and lifestyle essentials by PEPPABLOCK. Minimal, durable, modern everyday products crafted for simpler living.",
+    "Discover thoughtfully selected home, kitchen, and lifestyle essentials by Kaayaa. Minimal, durable, modern everyday products crafted for simpler living.",
   keywords: [
-    "PEPPABLOCK",
+    "Kaayaa",
     "home essentials",
     "kitchen essentials",
     "oil spray dispenser",
@@ -34,12 +34,12 @@ export const metadata: Metadata = {
     "minimalist home India",
   ],
   openGraph: {
-    title: "PEPPABLOCK — Everyday Essentials. Better Living.",
+    title: "Kaayaa — Everyday Essentials. Better Living.",
     description:
       "Modern, accessible, premium-looking home, kitchen and lifestyle essentials.",
     type: "website",
     locale: "en_IN",
-    siteName: "PEPPABLOCK",
+    siteName: "Kaayaa",
   },
 };
 

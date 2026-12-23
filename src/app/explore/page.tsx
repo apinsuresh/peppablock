@@ -6,7 +6,7 @@ import { getAllProducts, getCategories } from "@/services/productService";
 export const metadata: Metadata = {
   title: "Explore Discovery Feed",
   description:
-    "Scroll the PEPPABLOCK social-commerce shopping feed for home, kitchen, and lifestyle essentials.",
+    "Scroll the Kaayaa social-commerce shopping feed for home, kitchen, and lifestyle essentials.",
 };
 
 export default async function ExplorePage() {

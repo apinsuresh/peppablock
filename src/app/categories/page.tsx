@@ -8,7 +8,7 @@ import { getCategories, getProductsByCategory } from "@/services/productService"
 export const metadata: Metadata = {
   title: "Categories",
   description:
-    "Explore PEPPABLOCK collections: Kitchen, Storage, Home Essentials, Trending, and New Arrivals.",
+    "Explore Kaayaa collections: Kitchen, Storage, Home Essentials, Trending, and New Arrivals.",
 };
 
 export default async function CategoriesPage() {

@@ -27,6 +27,6 @@ export async function shopifyFetch<T>(
   void query;
   void variables;
   throw new Error(
-    "Shopify Storefront API is not connected yet. PEPPABLOCK is running on mock catalog data."
+    "Shopify Storefront API is not connected yet. Kaayaa is running on mock catalog data."
   );
 }

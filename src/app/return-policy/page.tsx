@@ -4,7 +4,7 @@ import { PolicyPageLayout } from "@/components/layout/PolicyPageLayout";
 
 export const metadata: Metadata = {
   title: "Return & Refund Policy",
-  description: "Easy 7-day return, replacement, and refund rules for PEPPABLOCK.",
+  description: "Easy 7-day return, replacement, and refund rules for Kaayaa.",
 };
 
 export default function ReturnPolicyPage() {
@@ -20,7 +20,7 @@ export default function ReturnPolicyPage() {
         },
         {
           heading: "2. Damaged in Transit",
-          body: "If a glass or ceramic item arrives broken, simply email hello@peppablock.in with your order ID and a clear photo within 48 hours of delivery. We will ship a free replacement right away.",
+          body: "If a glass or ceramic item arrives broken, simply email hello@kaayaa.in with your order ID and a clear photo within 48 hours of delivery. We will ship a free replacement right away.",
         },
         {
           heading: "3. Refund Timelines",

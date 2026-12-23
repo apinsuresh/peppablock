@@ -53,7 +53,7 @@ export default function AccountPage() {
       href: "/contact",
       icon: HelpCircle,
       title: "Help & Support",
-      subtitle: "hello@peppablock.in · Mon–Sat",
+      subtitle: "hello@kaayaa.in · Mon–Sat",
     },
     {
       href: "/privacy-policy",
@@ -76,7 +76,7 @@ export default function AccountPage() {
                 Account
               </p>
               <h1 className="text-2xl font-extrabold tracking-tight text-brand-charcoal">
-                Welcome to PEPPABLOCK
+                Welcome to Kaayaa
               </h1>
               <p className="text-xs text-brand-grey md:text-sm">
                 Manage your saved items, cart, and order preferences.

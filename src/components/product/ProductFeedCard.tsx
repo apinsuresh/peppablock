@@ -61,15 +61,15 @@ export function ProductFeedCard({
         >
           {/* Circular Avatar with Active Red Story Ring */}
           <span className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-brand-red p-[2px]">
-            <span className="flex h-full w-full items-center justify-center rounded-full border-[1.5px] border-brand-white bg-brand-charcoal text-[10px] font-extrabold tracking-tight text-brand-white">
-              PB
+            <span className="flex h-full w-full items-center justify-center rounded-full border-[1.5px] border-brand-white bg-brand-charcoal text-[13px] font-bold tracking-tight text-brand-white">
+              K
             </span>
           </span>
 
           {/* Handle + Verified Check + Category subtitle */}
           <div className="leading-tight">
             <p className="flex items-center gap-1 text-[13px] font-bold tracking-tight text-brand-charcoal group-hover:text-brand-red">
-              <span>peppablock</span>
+              <span>kaayaa</span>
               <BadgeCheck
                 className="h-3.5 w-3.5 fill-brand-red text-brand-white"
                 aria-label="Verified brand"

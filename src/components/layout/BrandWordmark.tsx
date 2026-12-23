@@ -7,93 +7,58 @@ interface BrandWordmarkProps {
   className?: string;
 }
 
-const LETTERS = [
-  { char: "P", bold: true },
-  { char: "E", bold: true },
-  { char: "P", bold: true },
-  { char: "P", bold: true },
-  { char: "A", bold: true },
-  { char: "B", bold: false },
-  { char: "L", bold: false },
-  { char: "O", bold: false },
-  { char: "C", bold: false },
-  { char: "K", bold: false },
-];
-
 export function BrandWordmark({ className = "" }: BrandWordmarkProps) {
   return (
     <motion.span
-      initial="hidden"
-      animate="visible"
-      whileHover="hover"
-      className={`group relative inline-flex select-none items-center gap-2 ${className}`}
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ scale: 1.03 }}
+      className={`inline-flex select-none items-center ${className}`}
     >
-      {/* Signature Red Block Mark */}
-      <motion.span
-        variants={{
-          hidden: { scale: 0, rotate: -45, opacity: 0 },
-          visible: {
-            scale: 1,
-            rotate: 0,
-            opacity: 1,
-            transition: { type: "spring", stiffness: 420, damping: 24 },
-          },
-          hover: {
-            rotate: 90,
-            transition: { type: "spring", stiffness: 360, damping: 20 },
-          },
-        }}
-        className="relative inline-block h-[9px] w-[9px] flex-shrink-0 rounded-[2px] bg-[#D71920]"
-        aria-hidden="true"
+      <svg
+        viewBox="0 0 180 48"
+        className="h-[30px] w-auto md:h-[34px]"
+        role="img"
+        aria-label="Kaayaa"
       >
-        <motion.span
-          animate={{ opacity: [0.45, 0, 0.45], scale: [1, 1.85, 1] }}
-          transition={{
-            duration: 3.2,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute inset-0 rounded-[2px] bg-[#D71920]"
-        />
-      </motion.span>
-
-      {/* Kinetic Staggered Wordmark */}
-      <span className="relative inline-flex items-baseline overflow-hidden py-0.5 text-[16px] leading-none tracking-[0.16em] text-[#252525] md:text-[18px] md:tracking-[0.18em]">
-        {LETTERS.map((letter, idx) => (
-          <motion.span
-            key={`${letter.char}-${idx}`}
-            variants={{
-              hidden: { y: 12, opacity: 0 },
-              visible: {
-                y: 0,
-                opacity: 1,
-                transition: {
-                  delay: 0.04 + idx * 0.028,
-                  duration: 0.36,
-                  ease: [0.22, 1, 0.36, 1],
-                },
-              },
-            }}
-            className={letter.bold ? "font-extrabold" : "font-medium"}
+        <defs>
+          <linearGradient
+            id="kaayaa-wordmark-gradient"
+            x1="0%"
+            y1="50%"
+            x2="100%"
+            y2="50%"
           >
-            {letter.char}
-          </motion.span>
-        ))}
+            <stop offset="0%" stopColor="#D71920" />
+            <stop offset="48%" stopColor="#C40D15" />
+            <stop offset="76%" stopColor="#E65A60" />
+            <stop offset="100%" stopColor="#F29EA2" />
+          </linearGradient>
+        </defs>
 
-        {/* Subtle editorial red hairline sweep on hover */}
-        <motion.span
-          variants={{
-            hidden: { scaleX: 0 },
-            visible: { scaleX: 0 },
-            hover: {
-              scaleX: 1,
-              transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
-            },
-          }}
-          className="absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-[#D71920]"
-          aria-hidden="true"
-        />
-      </span>
+        {/* Stylized geometric K with crisp diagonal cut matching reference */}
+        <g fill="url(#kaayaa-wordmark-gradient)">
+          {/* Vertical stem */}
+          <rect x="6" y="7" width="4.4" height="33" rx="1" />
+          {/* Diagonal arms slightly offset from stem */}
+          <polygon points="12.5,24.5 28.5,7 34.2,7 16.5,26.2" />
+          <polygon points="14.5,22.8 34.5,40 28.2,40 12.2,26" />
+        </g>
+
+        {/* Clean lowercase 'aayaa' */}
+        <text
+          x="37"
+          y="39.5"
+          fill="url(#kaayaa-wordmark-gradient)"
+          fontFamily="var(--font-inter), Inter, system-ui, sans-serif"
+          fontSize="43"
+          fontWeight="400"
+          letterSpacing="-1.2"
+        >
+          aayaa
+        </text>
+      </svg>
     </motion.span>
   );
 }

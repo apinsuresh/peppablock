@@ -6,7 +6,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about PEPPABLOCK — modern, accessible, thoughtfully curated home, kitchen, and lifestyle essentials.",
+    "Learn about Kaayaa — modern, accessible, thoughtfully curated home, kitchen, and lifestyle essentials.",
 };
 
 export default function AboutPage() {
@@ -21,7 +21,7 @@ export default function AboutPage() {
             Everyday Essentials. Better Living.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-brand-grey md:text-base">
-            PEPPABLOCK was created around a simple belief: the objects you reach
+            Kaayaa was created around a simple belief: the objects you reach
             for every day should look calm, work reliably, and stay affordable.
           </p>
         </div>
@@ -31,7 +31,7 @@ export default function AboutPage() {
         <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-brand-border bg-brand-light-grey">
           <Image
             src="/images/promo-collection.jpg"
-            alt="PEPPABLOCK everyday kitchen and home essentials collection"
+            alt="Kaayaa everyday kitchen and home essentials collection"
             fill
             sizes="(max-width: 768px) 100vw, 896px"
             className="object-cover"

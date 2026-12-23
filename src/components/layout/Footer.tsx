@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { BrandWordmark } from "@/components/layout/BrandWordmark";
 
 const SHOP_LINKS = [
   { href: "/shop", label: "All Products" },
@@ -34,20 +35,17 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-lg font-extrabold tracking-[0.14em] text-brand-charcoal"
+              className="inline-flex items-center"
+              aria-label="Kaayaa Home"
             >
-              <span
-                className="inline-block h-2.5 w-2.5 rounded-[2px] bg-brand-red"
-                aria-hidden="true"
-              />
-              PEPPABLOCK
+              <BrandWordmark />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-grey">
               Modern, accessible, thoughtfully selected home, kitchen, and
               lifestyle essentials designed for simpler everyday living.
             </p>
             <p className="mt-4 text-xs text-brand-grey">
-              Support: hello@peppablock.in
+              Support: hello@kaayaa.in
             </p>
           </div>
 
@@ -110,7 +108,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-brand-border pt-6 text-xs text-brand-grey sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} PEPPABLOCK. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Kaayaa. All rights reserved.</p>
           <p>Prices listed in INR (₹) · Demo storefront ready for Shopify API.</p>
         </div>
       </div>

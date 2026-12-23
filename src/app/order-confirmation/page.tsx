@@ -4,7 +4,7 @@ import { OrderConfirmation } from "@/components/checkout/OrderConfirmation";
 
 export const metadata: Metadata = {
   title: "Order Confirmation",
-  description: "PEPPABLOCK order confirmation screen ready for Shopify Checkout.",
+  description: "Kaayaa order confirmation screen ready for Shopify Checkout.",
 };
 
 export default function OrderConfirmationPage() {

@@ -6,7 +6,7 @@ import { getAllProducts, getCategories } from "@/services/productService";
 export const metadata: Metadata = {
   title: "Shop All Essentials",
   description:
-    "Browse all PEPPABLOCK home, kitchen, and storage essentials in INR.",
+    "Browse all Kaayaa home, kitchen, and storage essentials in INR.",
 };
 
 export default async function ShopPage() {

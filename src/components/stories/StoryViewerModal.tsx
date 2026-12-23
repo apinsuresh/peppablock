@@ -259,7 +259,7 @@ export function StoryViewerModal({
                       {activeCategory.name}
                     </p>
                     <p className="text-[11px] text-white/80">
-                      {slideIdx + 1} of {storyProducts.length} · PEPPABLOCK
+                      {slideIdx + 1} of {storyProducts.length} · Kaayaa
                     </p>
                   </div>
                 </div>

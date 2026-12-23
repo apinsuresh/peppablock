@@ -43,12 +43,12 @@ export function Header() {
         <Link
           href="/"
           className="flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
-          aria-label="PEPPABLOCK Home"
+          aria-label="Kaayaa Home"
         >
           <BrandWordmark />
         </Link>
 
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-0.5">
           <Link
             href="/wishlist"
             className="relative flex h-10 w-10 items-center justify-center rounded-full text-brand-charcoal transition-colors hover:bg-brand-light-grey focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
@@ -61,6 +61,18 @@ export function Header() {
               </span>
             ) : null}
           </Link>
+
+          <button
+            type="button"
+            onClick={openCartDrawer}
+            className="relative flex h-10 w-10 items-center justify-center rounded-full text-brand-charcoal transition-colors hover:bg-brand-light-grey focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+            aria-label={`Open shopping cart (${isHydrated ? cartCount : 0} items)`}
+          >
+            <ShoppingBag className="h-[20px] w-[20px]" strokeWidth={1.8} />
+            {isHydrated && cartCount > 0 ? (
+              <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-brand-red ring-2 ring-brand-white" />
+            ) : null}
+          </button>
         </div>
       </div>
 
@@ -69,7 +81,7 @@ export function Header() {
         <Link
           href="/"
           className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
-          aria-label="PEPPABLOCK Home"
+          aria-label="Kaayaa Home"
         >
           <BrandWordmark />
         </Link>

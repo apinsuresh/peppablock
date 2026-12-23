@@ -4,7 +4,7 @@ import { PolicyPageLayout } from "@/components/layout/PolicyPageLayout";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How PEPPABLOCK handles and protects your personal information.",
+  description: "How Kaayaa handles and protects your personal information.",
 };
 
 export default function PrivacyPolicyPage() {
