@@ -16,6 +16,7 @@ import { StoryViewerModal } from "@/components/stories/StoryViewerModal";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductFeedCard } from "@/components/product/ProductFeedCard";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
+import { RedSeaFlow } from "@/components/ui/RedSeaFlow";
 import { useStore } from "@/context/StoreContext";
 import { formatINR } from "@/services/cartService";
 import type { CategoryItem, CategorySlug, Product } from "@/types/commerce";
@@ -89,7 +90,7 @@ export function HomeClient({
       </section>
 
       {/* 2. Hero Section */}
-      <section className="relative overflow-hidden border-b border-brand-border bg-brand-light-grey">
+      <section className="relative overflow-hidden bg-brand-light-grey">
         <div className="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-12 md:items-center">
           {/* Copy */}
           <motion.div
@@ -140,6 +141,9 @@ export function HomeClient({
           </div>
         </div>
       </section>
+
+      {/* Animated Red Sea Flow Accent */}
+      <RedSeaFlow variant="ribbon" />
 
       {/* 3. Desktop Circular Category Stories */}
       <section className="hidden border-b border-brand-border bg-brand-white md:block">

@@ -21,7 +21,7 @@ export function Header() {
     useStore();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-brand-border bg-brand-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-brand-border border-t-[3px] border-t-[#1B3B2B] bg-brand-white/95 backdrop-blur-md">
       {/* Desktop subtle announcement bar */}
       <div className="hidden bg-brand-charcoal px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-brand-white md:block">
         Free Express Delivery on orders above ₹499 · Easy 7-Day Returns
