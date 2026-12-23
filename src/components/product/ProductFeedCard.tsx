@@ -4,7 +4,14 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Heart, Share2, ShoppingBag } from "lucide-react";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  Heart,
+  MoreHorizontal,
+  Share2,
+  ShoppingBag,
+} from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { formatINR } from "@/services/cartService";
 import type { Product } from "@/types/commerce";
@@ -46,32 +53,47 @@ export function ProductFeedCard({
 
   return (
     <article className="border-b border-brand-border bg-brand-white">
-      {/* Minimal Feed Header */}
-      <div className="flex items-center justify-between px-4 py-3">
+      {/* Instagram-style Profile Post Header */}
+      <div className="flex items-center justify-between px-3.5 py-2.5">
         <Link
           href={`/categories/${product.category}`}
-          className="flex items-center gap-2.5"
+          className="group flex items-center gap-2.5"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-brand-border bg-brand-light-grey text-[11px] font-extrabold text-brand-charcoal">
-            PB
+          {/* Circular Avatar with Active Red Story Ring */}
+          <span className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-brand-red p-[2px]">
+            <span className="flex h-full w-full items-center justify-center rounded-full border-[1.5px] border-brand-white bg-brand-charcoal text-[10px] font-extrabold tracking-tight text-brand-white">
+              PB
+            </span>
           </span>
+
+          {/* Handle + Verified Check + Category subtitle */}
           <div className="leading-tight">
-            <p className="text-xs font-bold tracking-wide text-brand-charcoal">
-              PEPPABLOCK
+            <p className="flex items-center gap-1 text-[13px] font-bold tracking-tight text-brand-charcoal group-hover:text-brand-red">
+              <span>peppablock</span>
+              <BadgeCheck
+                className="h-3.5 w-3.5 fill-brand-red text-brand-white"
+                aria-label="Verified brand"
+              />
             </p>
-            <p className="text-[11px] capitalize text-brand-grey">
+            <p className="text-[11px] font-medium capitalize text-brand-grey">
               {product.category.replace("-", " ")}
+              {product.badge === "BESTSELLER"
+                ? " · Bestseller"
+                : product.badge === "NEW"
+                ? " · New Arrival"
+                : ""}
             </p>
           </div>
         </Link>
 
+        {/* Right: Minimal tag + three-dot menu / view link */}
         <div className="flex items-center gap-2">
           {product.badge ? (
             <span
-              className={`rounded px-2 py-0.5 text-[10px] font-bold tracking-wider ${
+              className={`rounded-full px-2.5 py-1 text-[9px] font-extrabold tracking-wider ${
                 product.badge === "NEW"
                   ? "bg-brand-charcoal text-brand-white"
-                  : "bg-brand-red text-brand-white"
+                  : "bg-[#FCE8E9] text-brand-red"
               }`}
             >
               {product.badge}
@@ -79,9 +101,10 @@ export function ProductFeedCard({
           ) : null}
           <Link
             href={`/products/${product.handle}`}
-            className="text-xs font-medium text-brand-grey transition-colors hover:text-brand-red"
+            aria-label={`View ${product.shortTitle}`}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-brand-charcoal transition-colors hover:bg-brand-light-grey hover:text-brand-red"
           >
-            View
+            <MoreHorizontal className="h-5 w-5" strokeWidth={1.8} />
           </Link>
         </div>
       </div>
