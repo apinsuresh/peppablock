@@ -20,6 +20,7 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { formatINR } from "@/services/cartService";
 import { ProductCard } from "@/components/product/ProductCard";
+import { ProductImageCarousel } from "@/components/product/ProductImageCarousel";
 import type { Product } from "@/types/commerce";
 
 interface ProductDetailClientProps {
@@ -52,7 +53,6 @@ export function ProductDetailClient({
       : null;
 
   const saved = isHydrated && isWishlisted(product.id);
-  const activeImage = product.images[selectedImageIdx] ?? product.images[0];
 
   const handleAddToCart = () => {
     addToCart(
@@ -128,18 +128,21 @@ export function ProductDetailClient({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Gallery */}
           <div className="lg:col-span-7">
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-brand-border bg-brand-light-grey">
-              <Image
-                src={activeImage.url}
-                alt={activeImage.alt}
-                fill
+            <div className="relative">
+              <ProductImageCarousel
+                images={product.images}
+                productTitle={product.title}
                 priority
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
+                controlledIndex={selectedImageIdx}
+                onIndexChange={setSelectedImageIdx}
+                onDoubleTapLike={() => {
+                  if (!saved) toggleWishlist(product.id);
+                }}
+                className="border border-brand-border"
               />
               {product.badge ? (
                 <span
-                  className={`absolute left-4 top-4 rounded px-2.5 py-1 text-[11px] font-bold tracking-wider ${
+                  className={`pointer-events-none absolute left-4 top-4 z-10 rounded px-2.5 py-1 text-[11px] font-bold tracking-wider ${
                     product.badge === "NEW"
                       ? "bg-brand-charcoal text-brand-white"
                       : "bg-brand-red text-brand-white"

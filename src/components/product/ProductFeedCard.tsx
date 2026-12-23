@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -12,6 +11,7 @@ import {
   Share2,
   ShoppingBag,
 } from "lucide-react";
+import { ProductImageCarousel } from "@/components/product/ProductImageCarousel";
 import { useStore } from "@/context/StoreContext";
 import { formatINR } from "@/services/cartService";
 import type { Product } from "@/types/commerce";
@@ -109,21 +109,18 @@ export function ProductFeedCard({
         </div>
       </div>
 
-      {/* Large Clean Product Photography */}
-      <Link
-        href={`/products/${product.handle}`}
-        className="relative block aspect-square w-full overflow-hidden bg-brand-light-grey"
-        aria-label={`View ${product.title}`}
-      >
-        <Image
-          src={product.images[0].url}
-          alt={product.images[0].alt}
-          fill
+      {/* Swipeable Multi-Photo Product Carousel */}
+      <div className="px-2.5 sm:px-3">
+        <ProductImageCarousel
+          images={product.images}
+          productHref={`/products/${product.handle}`}
+          productTitle={product.title}
           priority={priority}
-          sizes="(max-width: 768px) 100vw, 600px"
-          className="object-cover transition-transform duration-500 hover:scale-[1.02]"
+          onDoubleTapLike={() => {
+            if (!saved) toggleWishlist(product.id);
+          }}
         />
-      </Link>
+      </div>
 
       {/* Action Bar */}
       <div className="relative z-10 flex items-center justify-between px-4 pt-3">
