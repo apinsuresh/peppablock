@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-red: #D71920;
+  --color-brand-white: #FFFFFF;
+  --color-brand-grey: #858585;
+  --color-brand-light-grey: #F5F5F5;
+  --color-brand-charcoal: #252525;
+  --color-brand-border: #E5E5E5;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --brand-red: #D71920;
+  --brand-white: #FFFFFF;
+  --brand-grey: #858585;
+  --brand-light-grey: #F5F5F5;
+  --brand-charcoal: #252525;
+  --brand-border: #E5E5E5;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+  color: #252525;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #252525;
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbars on horizontal category strips while keeping touch/wheel scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile safe-area utilities for fixed bottom navigation */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mb-safe {
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Subtle selection styling using brand palette */
+::selection {
+  background-color: #D71920;
+  color: #FFFFFF;
+}

@@ -1,0 +1,19 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/icon.svg/route": "/icon.svg",
+  "/cart/page": "/cart",
+  "/account/page": "/account",
+  "/page": "/",
+  "/contact/page": "/contact",
+  "/about/page": "/about",
+  "/wishlist/page": "/wishlist",
+  "/categories/page": "/categories",
+  "/categories/[slug]/page": "/categories/[slug]",
+  "/explore/page": "/explore",
+  "/privacy-policy/page": "/privacy-policy",
+  "/products/[handle]/page": "/products/[handle]",
+  "/shop/page": "/shop",
+  "/return-policy/page": "/return-policy",
+  "/shipping-policy/page": "/shipping-policy",
+  "/terms/page": "/terms"
+}

@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/products/layout,_N_T_/products/[handle]/layout,_N_T_/products/[handle]/page,_N_T_/products/glass-spice-jars-matte-charcoal-lids-set-of-6"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/cca0ae0ef32775e7daeb78203bf12a186e61b2589ce3add3a4f0fb2eafe441fa/$/products/glass-spice-jars-matte-charcoal-lids-set-of-6",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/products/[handle]/page"
+    },
+    "isFallback": false
+  }
+}
