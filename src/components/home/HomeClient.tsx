@@ -12,6 +12,7 @@ import {
   Truck,
 } from "lucide-react";
 import { CategoryStories } from "@/components/navigation/CategoryStories";
+import { StoryViewerModal } from "@/components/stories/StoryViewerModal";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductFeedCard } from "@/components/product/ProductFeedCard";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
@@ -49,7 +50,13 @@ export function HomeClient({
   featuredProduct,
 }: HomeClientProps) {
   const [activeCategory, setActiveCategory] = useState<CategorySlug>("all");
+  const [isStoryOpen, setIsStoryOpen] = useState(false);
   const { addToCart } = useStore();
+
+  const handleOpenStory = (slug: CategorySlug) => {
+    setActiveCategory(slug);
+    setIsStoryOpen(true);
+  };
 
   const filteredFeed = useMemo(() => {
     if (activeCategory === "all") return products;
@@ -76,7 +83,8 @@ export function HomeClient({
         <CategoryStories
           categories={categories}
           activeSlug={activeCategory}
-          onSelect={setActiveCategory}
+          onSelect={handleOpenStory}
+          layoutIdPrefix="home-stories-mobile"
         />
       </section>
 
@@ -150,7 +158,8 @@ export function HomeClient({
           <CategoryStories
             categories={categories}
             activeSlug={activeCategory}
-            onSelect={setActiveCategory}
+            onSelect={handleOpenStory}
+            layoutIdPrefix="home-stories-desktop"
           />
         </div>
       </section>
@@ -391,6 +400,16 @@ export function HomeClient({
 
       {/* 11. Newsletter */}
       <NewsletterSection />
+
+      {/* Instagram-style Category Story Viewer */}
+      <StoryViewerModal
+        isOpen={isStoryOpen}
+        categories={categories}
+        activeCategorySlug={activeCategory}
+        products={products}
+        onClose={() => setIsStoryOpen(false)}
+        onCategoryChange={setActiveCategory}
+      />
     </div>
   );
 }
