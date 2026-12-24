@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -40,6 +40,12 @@ export function StoryViewerModal({
   const { addToCart, toggleWishlist, isWishlisted, isHydrated } = useStore();
   const [slideIdx, setSlideIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const gestureRef = useRef<{
+    startX: number;
+    startY: number;
+    active: boolean;
+    didSwipe: boolean;
+  }>({ startX: 0, startY: 0, active: false, didSwipe: false });
 
   const categoryIndex = useMemo(
     () =>
@@ -185,31 +191,81 @@ export function StoryViewerModal({
               </motion.div>
             </AnimatePresence>
 
-            {/* Tap Zones (Left = Prev, Right = Next, Hold = Pause) */}
+            {/* Swipe & Tap Zone (Swipe Left = Next, Swipe Right = Prev, Swipe Down = Close, Tap Left/Right/Center) */}
             <div
-              className="absolute inset-x-0 bottom-36 top-20 z-10 grid grid-cols-3"
-              onMouseDown={() => setIsPaused(true)}
-              onMouseUp={() => setIsPaused(false)}
-              onMouseLeave={() => setIsPaused(false)}
-              onTouchStart={() => setIsPaused(true)}
-              onTouchEnd={() => setIsPaused(false)}
+              className="absolute inset-x-0 bottom-36 top-20 z-10 grid select-none grid-cols-3 touch-none"
+              onPointerDown={(e) => {
+                gestureRef.current = {
+                  startX: e.clientX,
+                  startY: e.clientY,
+                  active: true,
+                  didSwipe: false,
+                };
+                setIsPaused(true);
+              }}
+              onPointerUp={(e) => {
+                const g = gestureRef.current;
+                gestureRef.current.active = false;
+                setIsPaused(false);
+                if (!g.active) return;
+
+                const dx = e.clientX - g.startX;
+                const dy = e.clientY - g.startY;
+                const absX = Math.abs(dx);
+                const absY = Math.abs(dy);
+
+                if (absX > 40 && absX > absY) {
+                  gestureRef.current.didSwipe = true;
+                  if (dx < 0) goNext();
+                  else goPrev();
+                } else if (dy > 90 && absY > absX) {
+                  gestureRef.current.didSwipe = true;
+                  onClose();
+                }
+              }}
+              onPointerCancel={() => {
+                gestureRef.current.active = false;
+                setIsPaused(false);
+              }}
+              onPointerLeave={() => {
+                gestureRef.current.active = false;
+                setIsPaused(false);
+              }}
             >
               <button
                 type="button"
                 aria-label="Previous slide"
-                onClick={goPrev}
+                onClick={() => {
+                  if (gestureRef.current.didSwipe) {
+                    gestureRef.current.didSwipe = false;
+                    return;
+                  }
+                  goPrev();
+                }}
                 className="h-full w-full cursor-pointer focus:outline-none"
               />
               <button
                 type="button"
                 aria-label={isPaused ? "Resume story" : "Pause story"}
-                onClick={() => setIsPaused((p) => !p)}
+                onClick={() => {
+                  if (gestureRef.current.didSwipe) {
+                    gestureRef.current.didSwipe = false;
+                    return;
+                  }
+                  setIsPaused((p) => !p);
+                }}
                 className="h-full w-full cursor-pointer focus:outline-none"
               />
               <button
                 type="button"
                 aria-label="Next slide"
-                onClick={goNext}
+                onClick={() => {
+                  if (gestureRef.current.didSwipe) {
+                    gestureRef.current.didSwipe = false;
+                    return;
+                  }
+                  goNext();
+                }}
                 className="h-full w-full cursor-pointer focus:outline-none"
               />
             </div>
