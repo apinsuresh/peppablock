@@ -2,11 +2,11 @@
 
 @theme inline {
   --color-brand-red: #D71920;
-  --color-brand-white: #FFFFFF;
-  --color-brand-grey: #858585;
-  --color-brand-light-grey: #F5F5F5;
-  --color-brand-charcoal: #252525;
-  --color-brand-border: #E5E5E5;
+  --color-brand-white: var(--brand-white);
+  --color-brand-grey: var(--brand-grey);
+  --color-brand-light-grey: var(--brand-light-grey);
+  --color-brand-charcoal: var(--brand-charcoal);
+  --color-brand-border: var(--brand-border);
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -57,4 +57,52 @@ body {
 ::selection {
   background-color: #D71920;
   color: #FFFFFF;
+}
+
+/* Mobile Dark Mode toggle (triggered by html.dark from ThemeContext) */
+@media (max-width: 767px) {
+  html.dark {
+    --brand-white: #080808;
+    --brand-light-grey: #141414;
+    --brand-charcoal: #F5F5F5;
+    --brand-grey: #A0A0A0;
+    --brand-border: #262626;
+    background-color: #080808;
+    color: #F5F5F5;
+  }
+
+  html.dark body {
+    background-color: #080808;
+    color: #F5F5F5;
+  }
+
+  /* Keep subtle surface cards crisp in dark mode */
+  html.dark nav[aria-label="Mobile floating navigation"] {
+    background-color: #121212 !important;
+    border-color: #2A2A2A !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  html.dark nav[aria-label="Mobile floating navigation"] span.bg-\[\#FCE8E9\] {
+    background-color: rgba(215, 25, 32, 0.22) !important;
+  }
+
+  html.dark .bg-\[\#FAFAFA\],
+  html.dark .bg-\[\#F0F0F0\],
+  html.dark .bg-\[\#F1F1F1\] {
+    background-color: #161616 !important;
+    color: #EAEAEA !important;
+  }
+
+  html.dark .text-\[\#252525\] {
+    color: #F5F5F5 !important;
+  }
+
+  html.dark .bg-\[\#FCE8E9\] {
+    background-color: rgba(215, 25, 32, 0.2) !important;
+  }
+
+  html.dark .border-\[\#E5E5E5\] {
+    border-color: #262626 !important;
+  }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -12,14 +13,25 @@ import {
   Truck,
 } from "lucide-react";
 import { CategoryStories } from "@/components/navigation/CategoryStories";
+import { DesktopShowcase } from "@/components/home/DesktopShowcase";
+import { MobileEditorialHero } from "@/components/home/MobileEditorialHero";
 import { StoryViewerModal } from "@/components/stories/StoryViewerModal";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductFeedCard } from "@/components/product/ProductFeedCard";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
-import { RedSeaFlow } from "@/components/ui/RedSeaFlow";
 import { useStore } from "@/context/StoreContext";
 import { formatINR } from "@/services/cartService";
 import type { CategoryItem, CategorySlug, Product } from "@/types/commerce";
+
+const DesktopResendHero = dynamic(
+  () => import("@/sections/navigation-and-hero/App.jsx"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="hidden min-h-[680px] w-full bg-black md:block" />
+    ),
+  }
+);
 
 interface HomeClientProps {
   categories: CategoryItem[];
@@ -75,7 +87,7 @@ export function HomeClient({
   );
 
   return (
-    <div className="bg-brand-white">
+    <div className="bg-brand-white md:bg-[#050505] md:text-[#F5F5F5]">
       {/* 1. Circular Category Stories — Top priority on mobile right under header */}
       <section
         aria-label="Quick categories"
@@ -89,83 +101,43 @@ export function HomeClient({
         />
       </section>
 
-      {/* 2. Hero Section */}
-      <section className="relative overflow-hidden bg-brand-light-grey">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-12 md:items-center">
-          {/* Copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="order-2 px-4 py-8 md:order-1 md:col-span-6 md:px-6 md:py-16 lg:col-span-5 lg:px-8 lg:py-24"
-          >
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-red">
-              Home · Kitchen · Lifestyle
-            </p>
-            <h1 className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-tight text-brand-charcoal sm:text-4xl lg:text-5xl">
-              Everyday Essentials.
-              <br />
-              Better Living.
-            </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-brand-grey md:text-base">
-              Discover thoughtfully selected products that make everyday living
-              simpler.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link
-                href="/shop"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-7 py-3.5 text-sm font-bold tracking-wide text-brand-white transition-opacity hover:opacity-90"
-              >
-                <span>SHOP NOW</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/explore"
-                className="inline-flex items-center justify-center rounded-full border border-brand-charcoal px-6 py-3.5 text-sm font-semibold text-brand-charcoal transition-colors hover:bg-brand-charcoal hover:text-brand-white"
-              >
-                Explore Feed
-              </Link>
-            </div>
-          </motion.div>
+      {/* 2A. Desktop-Only Resend-inspired Editorial Navigation & 3D Hero */}
+      <div className="navigation-and-hero-root hidden md:block">
+        <DesktopResendHero />
+      </div>
 
-          {/* Hero Photography */}
-          <div className="relative order-1 aspect-[16/10] w-full overflow-hidden bg-brand-white md:order-2 md:col-span-6 md:aspect-[4/3] lg:col-span-7 lg:aspect-[16/10]">
-            <Image
-              src="/images/hero-kitchen.jpg"
-              alt="Minimalist modern kitchen counter featuring Kaayaa everyday essentials"
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 58vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </section>
+      {/* 2B. Mobile Editorial Hero (Jammie-inspired poster layout — mobile only) */}
+      <MobileEditorialHero />
 
-      {/* Animated Red Sea Flow Accent */}
-      <RedSeaFlow variant="ribbon" />
+      {/* 3A. Desktop (1024px+) Editorial Category Wave + Featured Spotlight Card */}
+      <DesktopShowcase
+        categories={categories}
+        activeSlug={activeCategory}
+        onSelectCategory={handleOpenStory}
+        featuredProduct={featuredProduct}
+      />
 
-      {/* 3. Desktop Circular Category Stories */}
-      <section className="hidden border-b border-brand-border bg-brand-white md:block">
-        <div className="mx-auto max-w-7xl px-6 py-6 lg:px-8">
-          <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-brand-grey">
+      {/* 3B. Tablet (768px–1023px) Circular Category Stories (unchanged) */}
+      <section className="hidden border-b border-brand-border bg-brand-white md:block md:border-[#1F1F1F] md:bg-[#080808] lg:hidden">
+        <div className="mx-auto max-w-[1440px] px-10 pt-8 lg:px-12 xl:px-14">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A9A9A]">
               Browse by Collection
             </h2>
             <Link
               href="/categories"
-              className="text-xs font-semibold text-brand-charcoal hover:text-brand-red"
+              className="text-xs font-semibold text-white transition-colors hover:text-[#FF4D54]"
             >
               All Categories →
             </Link>
           </div>
-          <CategoryStories
-            categories={categories}
-            activeSlug={activeCategory}
-            onSelect={handleOpenStory}
-            layoutIdPrefix="home-stories-desktop"
-          />
         </div>
+        <CategoryStories
+          categories={categories}
+          activeSlug={activeCategory}
+          onSelect={handleOpenStory}
+          layoutIdPrefix="home-stories-desktop"
+        />
       </section>
 
       {/* 4. MOBILE-FIRST SOCIAL DISCOVERY FEED (visible on mobile; filtered by story circles) */}
@@ -192,43 +164,54 @@ export function HomeClient({
         ))}
       </section>
 
-      {/* 5. Featured Product Spotlight (Both Mobile & Desktop) */}
-      <section className="border-b border-brand-border bg-brand-light-grey py-12 md:py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 md:grid-cols-2 md:gap-12 md:px-6 lg:px-8">
+      {/* 5. Featured Product Spotlight (Mobile & Tablet — desktop uses DesktopShowcase above) */}
+      <section className="border-b border-brand-border bg-[#FAFAFA] py-12 md:border-[#1F1F1F] md:bg-[#0B0B0B] md:py-20 lg:hidden">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 px-4 md:grid-cols-12 md:gap-12 md:px-10 lg:gap-16 lg:px-12 xl:px-14">
           <Link
             href={`/products/${featuredProduct.handle}`}
-            className="group relative aspect-square w-full overflow-hidden rounded-2xl border border-brand-border bg-brand-white"
+            className="group relative aspect-square w-full overflow-hidden rounded-2xl border border-brand-border bg-brand-white md:col-span-6 md:border-[#242424] md:bg-[#141414] lg:rounded-3xl"
           >
             <Image
               src={featuredProduct.images[0].url}
               alt={featuredProduct.images[0].alt}
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
+              sizes="(max-width: 768px) 100vw, 48vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <span className="absolute left-4 top-4 rounded bg-brand-red px-2.5 py-1 text-[11px] font-bold tracking-wider text-brand-white">
+            <span className="absolute left-4 top-4 rounded-full bg-brand-red px-3 py-1 text-[11px] font-bold tracking-wider text-brand-white">
               FEATURED
             </span>
           </Link>
 
-          <div className="max-w-lg">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-red">
+          <div className="max-w-xl md:col-span-6 lg:pl-4">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-red">
               Spotlight Essential
             </p>
-            <h2 className="mt-2 text-2xl font-bold leading-tight tracking-tight text-brand-charcoal md:text-4xl">
+            <h2 className="mt-2.5 text-2xl font-extrabold leading-tight tracking-tight text-brand-charcoal md:text-4xl md:text-white lg:text-[42px]">
               {featuredProduct.title}
             </h2>
-            <div className="mt-4 flex items-baseline gap-3">
-              <span className="text-2xl font-extrabold text-brand-charcoal md:text-3xl">
+            <div className="mt-4 flex flex-wrap items-baseline gap-3">
+              <span className="text-2xl font-extrabold text-brand-charcoal md:text-3xl md:text-white lg:text-4xl">
                 {formatINR(featuredProduct.price)}
               </span>
               {featuredProduct.compareAtPrice ? (
-                <span className="text-base text-brand-grey line-through">
-                  {formatINR(featuredProduct.compareAtPrice)}
-                </span>
+                <>
+                  <span className="text-base text-brand-grey line-through md:text-[#7A7A7A] lg:text-lg">
+                    {formatINR(featuredProduct.compareAtPrice)}
+                  </span>
+                  <span className="rounded-full bg-[#FCE8E9] px-2.5 py-0.5 text-xs font-bold text-brand-red md:bg-[#D71920]/20 md:text-[#FF4D54]">
+                    Save{" "}
+                    {Math.round(
+                      ((featuredProduct.compareAtPrice - featuredProduct.price) /
+                        featuredProduct.compareAtPrice) *
+                        100
+                    )}
+                    %
+                  </span>
+                </>
               ) : null}
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-brand-grey md:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-brand-grey md:text-base md:text-[#A1A4A5]">
               {featuredProduct.subtitle}
             </p>
 
@@ -236,7 +219,7 @@ export function HomeClient({
               {featuredProduct.features.slice(0, 3).map((feat) => (
                 <li
                   key={feat}
-                  className="flex items-start gap-2.5 text-sm text-brand-charcoal"
+                  className="flex items-start gap-2.5 text-sm text-brand-charcoal md:text-[#E5E5E5]"
                 >
                   <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-red" />
                   <span>{feat}</span>
@@ -248,13 +231,13 @@ export function HomeClient({
               <button
                 type="button"
                 onClick={() => addToCart(featuredProduct.id, 1)}
-                className="rounded-full bg-brand-red px-7 py-3.5 text-sm font-bold text-brand-white transition-opacity hover:opacity-90"
+                className="rounded-full bg-brand-red px-7 py-3.5 text-sm font-bold text-brand-white transition-all hover:bg-[#b8141a] md:shadow-[0_6px_22px_rgba(215,25,32,0.35)]"
               >
                 Add to Cart
               </button>
               <Link
                 href={`/products/${featuredProduct.handle}`}
-                className="rounded-full border border-brand-charcoal bg-brand-white px-7 py-3.5 text-sm font-semibold text-brand-charcoal transition-colors hover:bg-brand-charcoal hover:text-brand-white"
+                className="rounded-full border border-brand-charcoal bg-brand-white px-7 py-3.5 text-sm font-semibold text-brand-charcoal transition-colors hover:bg-brand-charcoal hover:text-brand-white md:border-[#3A3A3A] md:bg-transparent md:text-white md:hover:border-brand-red md:hover:bg-brand-red"
               >
                 View Details
               </Link>
@@ -264,20 +247,20 @@ export function HomeClient({
       </section>
 
       {/* 6. Desktop Trending Products Grid */}
-      <section className="hidden py-16 md:block">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="hidden bg-[#050505] py-16 md:block lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-10 lg:px-12 xl:px-14">
           <div className="mb-8 flex items-end justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-red">
                 Right Now
               </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-brand-charcoal lg:text-3xl">
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-white lg:text-3xl">
                 Trending Products
               </h2>
             </div>
             <Link
               href="/categories/trending"
-              className="text-sm font-semibold text-brand-charcoal hover:text-brand-red"
+              className="text-sm font-semibold text-[#EAEAEA] hover:text-[#FF4D54]"
             >
               View All →
             </Link>
@@ -291,20 +274,20 @@ export function HomeClient({
       </section>
 
       {/* 7. Bestsellers Section */}
-      <section className="border-t border-brand-border py-12 md:py-16">
-        <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+      <section className="border-t border-brand-border py-12 md:border-[#1F1F1F] md:bg-[#080808] md:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-10 lg:px-12 xl:px-14">
           <div className="mb-6 flex items-end justify-between md:mb-8">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-red">
                 Most Loved
               </p>
-              <h2 className="mt-1 text-xl font-bold tracking-tight text-brand-charcoal md:text-3xl">
+              <h2 className="mt-1 text-xl font-bold tracking-tight text-brand-charcoal md:text-3xl md:text-white">
                 Bestsellers
               </h2>
             </div>
             <Link
               href="/shop"
-              className="text-xs font-semibold text-brand-charcoal hover:text-brand-red md:text-sm"
+              className="text-xs font-semibold text-brand-charcoal hover:text-brand-red md:text-sm md:text-[#EAEAEA] md:hover:text-[#FF4D54]"
             >
               Shop All →
             </Link>
@@ -318,22 +301,22 @@ export function HomeClient({
       </section>
 
       {/* 8. Promotional Banner */}
-      <section className="border-y border-brand-border bg-brand-light-grey">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-2 md:items-center">
+      <section className="border-y border-brand-border bg-[#FAFAFA] md:border-[#1F1F1F] md:bg-[#0D0D0D]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-2 md:items-center">
           <div className="px-4 py-10 md:px-8 md:py-16 lg:px-12">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-red">
               Curated Sets
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-brand-charcoal md:text-3xl">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-brand-charcoal md:text-3xl md:text-white">
               Minimal tools for a calmer kitchen.
             </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-brand-grey md:text-base">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-brand-grey md:text-base md:text-[#A1A4A5]">
               Build your daily setup with matching glass jars, crisp white
               organizers, and durable matte charcoal essentials.
             </p>
             <Link
               href="/categories/storage"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-charcoal px-6 py-3 text-sm font-semibold text-brand-white transition-colors hover:bg-brand-red"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-charcoal px-6 py-3 text-sm font-semibold text-brand-white transition-colors hover:bg-brand-red md:bg-brand-red md:hover:bg-[#b8141a]"
             >
               <span>Shop Storage</span>
               <ArrowRight className="h-4 w-4" />
@@ -352,20 +335,20 @@ export function HomeClient({
       </section>
 
       {/* 9. New Arrivals */}
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+      <section className="py-12 md:bg-[#050505] md:py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-10 lg:px-12 xl:px-14">
           <div className="mb-6 flex items-end justify-between md:mb-8">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-red">
                 Just Landed
               </p>
-              <h2 className="mt-1 text-xl font-bold tracking-tight text-brand-charcoal md:text-3xl">
+              <h2 className="mt-1 text-xl font-bold tracking-tight text-brand-charcoal md:text-3xl md:text-white">
                 New Arrivals
               </h2>
             </div>
             <Link
               href="/categories/new-arrivals"
-              className="text-xs font-semibold text-brand-charcoal hover:text-brand-red md:text-sm"
+              className="text-xs font-semibold text-brand-charcoal hover:text-brand-red md:text-sm md:text-[#EAEAEA] md:hover:text-[#FF4D54]"
             >
               See All →
             </Link>
@@ -379,21 +362,21 @@ export function HomeClient({
       </section>
 
       {/* 10. Customer Benefits */}
-      <section className="border-t border-brand-border bg-brand-light-grey py-10 md:py-14">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:grid-cols-3 md:px-6 lg:px-8">
+      <section className="border-t border-brand-border bg-[#FAFAFA] py-10 md:border-[#1F1F1F] md:bg-[#080808] md:py-14">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-4 sm:grid-cols-3 md:px-10 lg:px-12 xl:px-14">
           {BENEFITS.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
-              className="flex items-start gap-4 rounded-xl border border-brand-border bg-brand-white p-5"
+              className="flex items-start gap-4 rounded-xl border border-brand-border bg-brand-white p-5 md:border-[#222222] md:bg-[#111111]"
             >
-              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand-light-grey text-brand-red">
+              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand-light-grey text-brand-red md:bg-[#D71920]/15">
                 <Icon className="h-5 w-5" strokeWidth={1.9} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-brand-charcoal">
+                <h3 className="text-sm font-bold text-brand-charcoal md:text-white">
                   {title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-brand-grey">
+                <p className="mt-1 text-xs leading-relaxed text-brand-grey md:text-[#9A9A9A]">
                   {desc}
                 </p>
               </div>

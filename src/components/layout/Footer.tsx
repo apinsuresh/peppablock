@@ -28,8 +28,8 @@ const POLICY_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-brand-border bg-brand-light-grey pb-28 md:pb-0">
-      <div className="mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16 lg:px-8">
+    <footer className="border-t border-brand-border bg-brand-light-grey pb-28 md:border-[#1F1F1F] md:bg-[#050505] md:pb-0">
+      <div className="mx-auto max-w-[1440px] px-4 py-12 md:px-10 md:py-16 lg:px-12 xl:px-14">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1">
@@ -40,18 +40,18 @@ export function Footer() {
             >
               <BrandWordmark />
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-grey">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-grey md:text-[#9A9A9A]">
               Modern, accessible, thoughtfully selected home, kitchen, and
               lifestyle essentials designed for simpler everyday living.
             </p>
-            <p className="mt-4 text-xs text-brand-grey">
+            <p className="mt-4 text-xs text-brand-grey md:text-[#7A7A7A]">
               Support: hello@kaayaa.in
             </p>
           </div>
 
           {/* Shop Links */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-charcoal">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-charcoal md:text-white">
               Shop
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -70,7 +70,7 @@ export function Footer() {
 
           {/* Brand Links */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-charcoal">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-charcoal md:text-white">
               Brand
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -89,7 +89,7 @@ export function Footer() {
 
           {/* Policy Links */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-charcoal">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-charcoal md:text-white">
               Policies
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -107,7 +107,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-brand-border pt-6 text-xs text-brand-grey sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-brand-border pt-6 text-xs text-brand-grey sm:flex-row sm:items-center md:border-[#1F1F1F] md:text-[#7A7A7A]">
           <p>© {new Date().getFullYear()} Kaayaa. All rights reserved.</p>
           <p>Prices listed in INR (₹) · Demo storefront ready for Shopify API.</p>
         </div>

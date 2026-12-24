@@ -25,31 +25,10 @@ export function CategoryStories({
   className = "",
 }: CategoryStoriesProps) {
   return (
-    <div className={`relative w-full overflow-hidden bg-brand-white ${className}`}>
-      {/* ONE continuous 100% solid bright red (#ED101C) sea-wave ribbon behind all 6 circles */}
+    <div className={`relative w-full overflow-hidden bg-brand-white md:bg-transparent ${className}`}>
+      {/* Category Circles */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-[62%] overflow-hidden"
-      >
-        <svg
-          viewBox="0 0 1440 160"
-          preserveAspectRatio="none"
-          className="block h-[84px] w-full sm:h-[96px] md:h-[118px]"
-        >
-          <path
-            d="M -40 96 C 120 26, 260 26, 400 84 C 540 142, 680 142, 820 80 C 960 18, 1100 18, 1240 82 C 1340 128, 1410 122, 1480 86"
-            fill="none"
-            stroke="#ED101C"
-            strokeWidth="22"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
-
-      {/* Category Circles layered ABOVE the red ribbon */}
-      <div
-        className="no-scrollbar relative z-10 flex w-full items-center gap-4 overflow-x-auto px-4 py-6 sm:gap-5 md:justify-between md:gap-6 md:px-6 md:py-8 lg:px-8"
+        className="no-scrollbar relative z-10 mx-auto flex w-full max-w-[1440px] items-center gap-4 overflow-x-auto px-4 py-6 sm:gap-5 md:justify-between md:gap-6 md:px-10 md:py-10 lg:px-12 lg:py-12 xl:px-14"
         role="tablist"
         aria-label="Product categories"
       >
@@ -68,11 +47,11 @@ export function CategoryStories({
                 stiffness: 380,
                 damping: 26,
               }}
-              className="flex w-[76px] flex-shrink-0 flex-col items-center gap-2.5 sm:w-[92px] md:w-[116px] lg:w-[132px]"
+              className="flex w-[76px] flex-shrink-0 flex-col items-center gap-2.5 sm:w-[92px] md:w-[120px] lg:w-[144px] xl:w-[158px]"
             >
               {/* Circle Wrapper */}
               <motion.div
-                whileHover={{ scale: 1.05, y: -2 }}
+                whileHover={{ scale: 1.06, y: -4 }}
                 whileTap={{ scale: 0.94 }}
                 transition={{ type: "spring", stiffness: 450, damping: 24 }}
                 className="relative"
@@ -88,12 +67,12 @@ export function CategoryStories({
                 ) : null}
 
                 {/* Main White-bordered Circular Photo */}
-                <div className="relative h-[68px] w-[68px] overflow-hidden rounded-full border-[3.5px] border-brand-white bg-brand-light-grey shadow-[0_10px_24px_rgba(37,37,37,0.16)] sm:h-[82px] sm:w-[82px] md:h-[104px] md:w-[104px] lg:h-[118px] lg:w-[118px]">
+                <div className="relative h-[68px] w-[68px] overflow-hidden rounded-full border-[3.5px] border-brand-white bg-brand-light-grey shadow-[0_10px_24px_rgba(37,37,37,0.16)] sm:h-[82px] sm:w-[82px] md:h-[108px] md:w-[108px] lg:h-[128px] lg:w-[128px] xl:h-[142px] xl:w-[142px]">
                   <Image
                     src={cat.image}
                     alt={cat.alt}
                     fill
-                    sizes="(max-width: 640px) 68px, (max-width: 768px) 82px, 118px"
+                    sizes="(max-width: 640px) 68px, (max-width: 768px) 82px, (max-width: 1280px) 128px, 142px"
                     className={`object-cover transition-transform duration-300 ${
                       isActive ? "scale-105" : "scale-100"
                     }`}
@@ -124,7 +103,7 @@ export function CategoryStories({
                 className={`inline-flex max-w-full items-center justify-center truncate rounded-full px-3 py-1 text-[11px] font-bold leading-none transition-colors duration-200 md:px-4 md:py-1.5 md:text-xs ${
                   isActive
                     ? "bg-[#ED101C] text-brand-white shadow-[0_4px_12px_rgba(237,16,28,0.28)]"
-                    : "bg-[#F0F0F0] text-[#252525]"
+                    : "bg-[#F0F0F0] text-[#252525] md:bg-[#1B1B1B] md:text-[#EAEAEA]"
                 }`}
               >
                 {cat.shortName}

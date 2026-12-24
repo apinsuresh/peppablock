@@ -77,7 +77,7 @@ export function ExploreClient({ categories, products }: ExploreClientProps) {
     <div className="min-h-screen bg-brand-white pb-28 md:pb-16">
       {/* Sticky Instagram-style Search + Saved Header */}
       <div className="sticky top-14 z-30 border-b border-brand-border bg-brand-white/95 backdrop-blur-md md:top-16">
-        <div className="mx-auto max-w-5xl px-3 py-2.5 md:px-6 md:py-3">
+        <div className="mx-auto max-w-[1440px] px-3 py-2.5 md:px-10 md:py-3 lg:px-12 xl:px-14">
           <div className="flex items-center gap-2.5">
             <div className="relative flex-1">
               <Search
@@ -147,7 +147,7 @@ export function ExploreClient({ categories, products }: ExploreClientProps) {
       </div>
 
       {/* Tight Instagram-style 3-Column Portrait Grid */}
-      <div className="mx-auto max-w-5xl md:px-6 md:pt-4">
+      <div className="mx-auto max-w-[1440px] md:px-10 md:pt-5 lg:px-12 xl:px-14">
         {exploreTiles.length === 0 ? (
           <div className="mx-4 my-14 rounded-2xl border border-brand-border bg-brand-light-grey px-6 py-14 text-center md:mx-0">
             <p className="text-sm font-bold text-brand-charcoal">
@@ -168,7 +168,7 @@ export function ExploreClient({ categories, products }: ExploreClientProps) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-[2px] bg-brand-white md:grid-cols-4 md:gap-1.5">
+          <div className="grid grid-cols-3 gap-[2px] bg-brand-white md:grid-cols-4 md:gap-2 xl:grid-cols-5">
             {exploreTiles.map((tile, idx) => (
               <motion.div
                 key={tile.key}

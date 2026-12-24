@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { Header } from "@/components/layout/Header";
 import { FloatingBottomNav } from "@/components/layout/FloatingBottomNav";
 import { Footer } from "@/components/layout/Footer";
@@ -58,15 +59,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="flex min-h-screen flex-col bg-brand-white text-brand-charcoal antialiased">
-        <StoreProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <FloatingBottomNav />
-          <CartDrawer />
-          <SearchOverlay />
-          <Toast />
-        </StoreProvider>
+        <ThemeProvider>
+          <StoreProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <FloatingBottomNav />
+            <CartDrawer />
+            <SearchOverlay />
+            <Toast />
+          </StoreProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -41,7 +41,7 @@ export function ShopClient({ categories, products }: ShopClientProps) {
   return (
     <div className="bg-brand-white">
       <div className="border-b border-brand-border bg-brand-light-grey">
-        <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 py-8 md:px-10 md:py-12 lg:px-12 xl:px-14">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-red">
             Catalog
           </p>
@@ -57,7 +57,7 @@ export function ShopClient({ categories, products }: ShopClientProps) {
 
       {/* Category Story Strip */}
       <div className="border-b border-brand-border bg-brand-white">
-        <div className="mx-auto max-w-7xl md:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] md:px-10 lg:px-12 xl:px-14">
           <CategoryStories
             categories={categories}
             activeSlug={activeCategory}
@@ -67,7 +67,7 @@ export function ShopClient({ categories, products }: ShopClientProps) {
       </div>
 
       {/* Toolbar */}
-      <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 py-5 md:px-10 lg:px-12 xl:px-14">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 sm:max-w-sm">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-grey" />
@@ -136,7 +136,7 @@ export function ShopClient({ categories, products }: ShopClientProps) {
             </button>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 gap-4 pb-12 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-4 pb-12 sm:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5">
             {filtered.map((product, idx) => (
               <ProductCard
                 key={product.id}

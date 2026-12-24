@@ -19,7 +19,7 @@ export function RedSeaFlow({
   return (
     <div
       aria-hidden="true"
-      className={`relative w-full overflow-hidden bg-brand-white ${heightClass} ${className}`}
+      className={`relative w-full overflow-hidden bg-brand-white md:bg-[#050505] ${heightClass} ${className}`}
     >
       {/* Back slow wave layer */}
       <motion.div

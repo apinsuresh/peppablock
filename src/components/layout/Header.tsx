@@ -3,8 +3,9 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, Search, ShoppingBag } from "lucide-react";
+import { Heart, Moon, Search, ShoppingBag, Sun } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { useTheme } from "@/context/ThemeContext";
 import { BrandWordmark } from "@/components/layout/BrandWordmark";
 
 const DESKTOP_LINKS = [
@@ -17,11 +18,17 @@ const DESKTOP_LINKS = [
 
 export function Header() {
   const pathname = usePathname();
+  const isHomePage = pathname === "/";
   const { cartCount, wishlistCount, openCartDrawer, openSearch, isHydrated } =
     useStore();
+  const { isDark, toggleTheme } = useTheme();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-brand-border border-t-[3px] border-t-[#1B3B2B] bg-brand-white/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 w-full border-b border-brand-border border-t-[3px] border-t-[#1B3B2B] bg-brand-white/95 backdrop-blur-md ${
+        isHomePage ? "md:hidden" : ""
+      }`}
+    >
       {/* Desktop subtle announcement bar */}
       <div className="hidden bg-brand-charcoal px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-brand-white md:block">
         Free Express Delivery on orders above ₹499 · Easy 7-Day Returns
@@ -29,7 +36,7 @@ export function Header() {
 
       {/* Mobile balanced 3-zone header: Search | Centered Animated Wordmark | Wishlist */}
       <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center px-3 md:hidden">
-        <div className="flex items-center justify-start">
+        <div className="flex items-center justify-start gap-0.5">
           <button
             type="button"
             onClick={openSearch}
@@ -37,6 +44,20 @@ export function Header() {
             aria-label="Search products"
           >
             <Search className="h-[20px] w-[20px]" strokeWidth={1.8} />
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex h-9 w-9 items-center justify-center rounded-full text-brand-charcoal transition-colors hover:bg-brand-light-grey focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={isDark}
+          >
+            {isDark ? (
+              <Sun className="h-[18px] w-[18px] text-[#FFD166]" strokeWidth={1.9} />
+            ) : (
+              <Moon className="h-[18px] w-[18px]" strokeWidth={1.8} />
+            )}
           </button>
         </div>
 
@@ -76,20 +97,22 @@ export function Header() {
         </div>
       </div>
 
-      {/* Desktop Header */}
-      <div className="mx-auto hidden h-16 max-w-7xl items-center justify-between px-6 md:flex lg:px-8">
-        <Link
-          href="/"
-          className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
-          aria-label="Kaayaa Home"
-        >
-          <BrandWordmark />
-        </Link>
+      {/* Desktop Header — Logo left, centered nav, icons right */}
+      <div className="mx-auto hidden h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6 md:grid lg:h-[74px] lg:px-10 xl:px-14">
+        <div className="flex items-center justify-start">
+          <Link
+            href="/"
+            className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+            aria-label="Kaayaa Home"
+          >
+            <BrandWordmark />
+          </Link>
+        </div>
 
-        {/* Desktop Nav Links */}
+        {/* Centered Desktop Nav Links */}
         <nav
           aria-label="Primary navigation"
-          className="flex items-center gap-7 lg:gap-8"
+          className="flex items-center justify-center gap-7 lg:gap-9 xl:gap-11"
         >
           {DESKTOP_LINKS.map((link) => {
             const active =
@@ -98,7 +121,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative text-sm font-medium transition-colors ${
+                className={`relative whitespace-nowrap text-[13px] font-semibold tracking-[0.04em] transition-colors lg:text-sm ${
                   active
                     ? "text-brand-red"
                     : "text-brand-charcoal hover:text-brand-red"
@@ -107,7 +130,7 @@ export function Header() {
                 {link.label}
                 {active ? (
                   <span
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-brand-red"
+                    className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded-full bg-brand-red"
                     aria-hidden="true"
                   />
                 ) : null}
@@ -116,8 +139,8 @@ export function Header() {
           })}
         </nav>
 
-        {/* Desktop Action Icons */}
-        <div className="flex items-center gap-2">
+        {/* Right Desktop Action Icons */}
+        <div className="flex items-center justify-end gap-1.5 lg:gap-2">
           <button
             type="button"
             onClick={openSearch}
