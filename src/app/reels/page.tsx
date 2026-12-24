@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowLeft,
   BadgeCheck,
   Heart,
+  Loader2,
   Play,
   Share2,
   ShoppingBag,
@@ -57,13 +58,14 @@ export default function ReelsPage() {
     showToast,
   } = useStore();
 
-  // Start with audio ON; if browser blocks unmuted autoplay, gracefully fall back to muted until tapped
-  const [muted, setMuted] = useState(false);
-  const [soundBlocked, setSoundBlocked] = useState(false);
+  // Start muted for instant guaranteed smooth autoplay on every browser;
+  // user taps the prominent Sound button (or top-right icon) once for audio.
+  const [muted, setMuted] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [pausedMap, setPausedMap] = useState<Record<string, boolean>>({});
+  const [pausedId, setPausedId] = useState<string | null>(null);
+  const [bufferingMap, setBufferingMap] = useState<Record<string, boolean>>({});
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
-  const articleRefs = useRef<(HTMLElement | null)[]>([]);
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
 
   const reels = useMemo(() => {
     const byId = new Map(catalog.map((p) => [p.id, p]));
@@ -76,28 +78,22 @@ export default function ReelsPage() {
     );
   }, [catalog]);
 
-  // Track which reel is currently visible so ONLY the active reel plays audio
-  useEffect(() => {
-    const nodes = articleRefs.current.filter(Boolean) as HTMLElement[];
-    if (!nodes.length) return;
+  // Smooth scroll-based active reel detection (more reliable than IntersectionObserver on mobile snap feeds)
+  const handleScroll = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el || el.clientHeight === 0) return;
+    const nextIdx = Math.round(el.scrollTop / el.clientHeight);
+    if (
+      nextIdx !== activeIndex &&
+      nextIdx >= 0 &&
+      nextIdx < reels.length
+    ) {
+      setActiveIndex(nextIdx);
+      setPausedId(null);
+    }
+  }, [activeIndex, reels.length]);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-            const idx = Number(entry.target.getAttribute("data-index"));
-            if (!Number.isNaN(idx)) setActiveIndex(idx);
-          }
-        }
-      },
-      { threshold: [0.6] }
-    );
-
-    nodes.forEach((n) => observer.observe(n));
-    return () => observer.disconnect();
-  }, [reels.length]);
-
-  // Sync playback + audio strictly to the active reel
+  // Play strictly the active reel, pause all others
   useEffect(() => {
     reels.forEach((reel, idx) => {
       const vid = videoRefs.current[reel.id];
@@ -105,56 +101,46 @@ export default function ReelsPage() {
 
       vid.muted = muted;
 
-      if (idx === activeIndex) {
-        if (pausedMap[reel.id]) {
-          vid.pause();
-          return;
-        }
+      if (idx === activeIndex && pausedId !== reel.id) {
         const playPromise = vid.play();
         if (playPromise !== undefined) {
-          playPromise
-            .then(() => {
-              if (!muted) setSoundBlocked(false);
-            })
-            .catch(() => {
-              // Autoplay with audio was blocked by browser — start muted and show tap-for-sound pill
-              if (!muted) {
-                setMuted(true);
-                setSoundBlocked(true);
-                vid.muted = true;
-                vid.play().catch(() => {});
-              }
-            });
+          playPromise.catch(() => {
+            // If unmuted autoplay is blocked, fall back smoothly to muted
+            if (!vid.muted) {
+              vid.muted = true;
+              setMuted(true);
+              vid.play().catch(() => {});
+            }
+          });
         }
       } else {
         vid.pause();
       }
     });
-  }, [activeIndex, muted, pausedMap, reels]);
+  }, [activeIndex, muted, pausedId, reels]);
 
   const togglePlay = (id: string) => {
     const vid = videoRefs.current[id];
     if (!vid) return;
     if (vid.paused) {
+      setPausedId(null);
       vid.muted = muted;
       vid.play().catch(() => {});
-      setPausedMap((prev) => ({ ...prev, [id]: false }));
     } else {
+      setPausedId(id);
       vid.pause();
-      setPausedMap((prev) => ({ ...prev, [id]: true }));
     }
   };
 
   const handleToggleMute = () => {
     const nextMuted = !muted;
     setMuted(nextMuted);
-    setSoundBlocked(false);
     const activeReel = reels[activeIndex];
     if (activeReel) {
       const vid = videoRefs.current[activeReel.id];
       if (vid) {
         vid.muted = nextMuted;
-        if (vid.paused && !pausedMap[activeReel.id]) {
+        if (vid.paused && pausedId !== activeReel.id) {
           vid.play().catch(() => {});
         }
       }
@@ -206,12 +192,12 @@ export default function ReelsPage() {
         </button>
       </div>
 
-      {/* Tap for Sound helper pill if browser muted initial autoplay */}
-      {soundBlocked && muted ? (
+      {/* Prominent one-tap sound pill while muted */}
+      {muted ? (
         <button
           type="button"
           onClick={handleToggleMute}
-          className="fixed left-1/2 top-[max(66px,calc(env(safe-area-inset-top)+52px))] z-50 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#E50924] px-4 py-1.5 text-xs font-bold text-white shadow-lg"
+          className="fixed left-1/2 top-[max(64px,calc(env(safe-area-inset-top)+50px))] z-50 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#E50924] px-4 py-1.5 text-xs font-bold text-white shadow-lg"
         >
           <Volume2 className="h-3.5 w-3.5" />
           <span>Tap for Sound</span>
@@ -219,18 +205,20 @@ export default function ReelsPage() {
       ) : null}
 
       {/* Vertical snap-scrolling Reels feed */}
-      <div className="no-scrollbar h-full w-full snap-y snap-mandatory overflow-y-scroll">
+      <div
+        ref={scrollerRef}
+        onScroll={handleScroll}
+        className="no-scrollbar h-full w-full snap-y snap-mandatory overflow-y-scroll overscroll-y-contain"
+      >
         {reels.map(({ id, product, caption, videoUrl }, idx) => {
           const saved = isHydrated && isWishlisted(product.id);
-          const isPaused = Boolean(pausedMap[id]);
+          const isPaused = pausedId === id;
+          const isBuffering = Boolean(bufferingMap[id]);
+          const shouldPreload = Math.abs(idx - activeIndex) <= 1;
 
           return (
             <article
               key={id}
-              data-index={idx}
-              ref={(el) => {
-                articleRefs.current[idx] = el;
-              }}
               className="relative flex h-[100svh] w-full snap-start snap-always items-center justify-center overflow-hidden bg-[#0A0A0A]"
             >
               <video
@@ -242,10 +230,27 @@ export default function ReelsPage() {
                 loop
                 muted={muted}
                 playsInline
-                preload="metadata"
+                autoPlay={idx === 0}
+                preload={shouldPreload ? "auto" : "metadata"}
                 onClick={() => togglePlay(id)}
+                onWaiting={() =>
+                  setBufferingMap((prev) => ({ ...prev, [id]: true }))
+                }
+                onPlaying={() =>
+                  setBufferingMap((prev) => ({ ...prev, [id]: false }))
+                }
+                onCanPlay={() =>
+                  setBufferingMap((prev) => ({ ...prev, [id]: false }))
+                }
                 className="h-full w-full cursor-pointer object-cover md:max-w-[460px]"
               />
+
+              {/* Subtle buffering spinner */}
+              {isBuffering && !isPaused ? (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <Loader2 className="h-9 w-9 animate-spin text-white/85" />
+                </div>
+              ) : null}
 
               {/* Paused play indicator */}
               {isPaused ? (
