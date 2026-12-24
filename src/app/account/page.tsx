@@ -232,7 +232,10 @@ export default function AccountPage() {
         <div className="relative z-10 mx-auto max-w-3xl px-4 pb-12 pt-6 md:px-6 md:pb-14 md:pt-10">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-white text-base font-extrabold text-[#E50924] shadow-[0_6px_18px_rgba(0,0,0,0.14)]">
+              <div
+                style={{ backgroundColor: "#FFFFFF" }}
+                className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full text-base font-extrabold text-[#E50924] shadow-[0_6px_18px_rgba(0,0,0,0.18)]"
+              >
                 {user ? initials : <User className="h-6 w-6" strokeWidth={2.1} />}
               </div>
               <div className="min-w-0">
@@ -242,7 +245,7 @@ export default function AccountPage() {
                 <h1 className="truncate text-[22px] font-extrabold tracking-tight text-white md:text-2xl">
                   {user ? user.name : "Welcome to Kaayaa"}
                 </h1>
-                <p className="truncate text-xs text-white/85">
+                <p className="text-xs leading-snug text-white/90">
                   {user
                     ? user.email
                     : "Sign in to manage orders, addresses & saved items."}
@@ -482,7 +485,7 @@ export default function AccountPage() {
                       "Google sign-in connects via Shopify Customer Accounts in the next phase."
                     )
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-border bg-brand-white py-2.5 text-xs font-semibold text-brand-charcoal transition-colors hover:border-brand-charcoal hover:bg-brand-light-grey"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-border bg-brand-light-grey py-2.5 text-xs font-semibold text-brand-charcoal transition-colors hover:border-brand-charcoal"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                     <path
@@ -512,7 +515,7 @@ export default function AccountPage() {
                       "Apple sign-in connects via Shopify Customer Accounts in the next phase."
                     )
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-border bg-brand-white py-2.5 text-xs font-semibold text-brand-charcoal transition-colors hover:border-brand-charcoal hover:bg-brand-light-grey"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-border bg-brand-light-grey py-2.5 text-xs font-semibold text-brand-charcoal transition-colors hover:border-brand-charcoal"
                 >
                   <svg
                     viewBox="0 0 24 24"
