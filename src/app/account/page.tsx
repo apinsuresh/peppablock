@@ -14,14 +14,17 @@ import {
   LogOut,
   Mail,
   MapPin,
+  Moon,
   Package,
   Phone,
   Plus,
   ShoppingBag,
+  Sun,
   Trash2,
   User,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { useTheme } from "@/context/ThemeContext";
 import { formatINR } from "@/services/cartService";
 
 interface SavedAddress {
@@ -52,6 +55,7 @@ export default function AccountPage() {
     isHydrated,
     showToast,
   } = useStore();
+  const { isDark, toggleTheme } = useTheme();
 
   const [user, setUser] = useState<DemoUserProfile | null>(null);
   const [accountReady, setAccountReady] = useState(false);
@@ -282,6 +286,44 @@ export default function AccountPage() {
       </div>
 
       <div className="mx-auto max-w-3xl px-4 pb-28 pt-2 md:px-6 md:pb-16 md:pt-4">
+        {/* Appearance / Dark Mode Toggle (available signed in or out) */}
+        <div className="mb-4 flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 shadow-[0_8px_24px_rgba(23,19,19,0.05)] md:hidden">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCE8EA] text-[#E50924]">
+              {isDark ? (
+                <Moon className="h-[18px] w-[18px]" strokeWidth={2} />
+              ) : (
+                <Sun className="h-[18px] w-[18px]" strokeWidth={2} />
+              )}
+            </span>
+            <div>
+              <p className="text-[13px] font-bold text-[#171717]">
+                {isDark ? "Dark Mode" : "Light Mode"}
+              </p>
+              <p className="text-[11px] text-[#7A7A7A]">
+                Tap to switch app appearance
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isDark}
+            aria-label="Toggle dark mode"
+            onClick={toggleTheme}
+            className={`relative inline-flex h-7 w-12 flex-shrink-0 items-center rounded-full transition-colors ${
+              isDark ? "bg-[#C94A52]" : "bg-[#E5E5E5]"
+            }`}
+          >
+            <span
+              className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                isDark ? "translate-x-6" : "translate-x-1"
+              }`}
+            />
+          </button>
+        </div>
+
         {!accountReady ? (
           <div className="h-56 animate-pulse rounded-2xl bg-brand-light-grey" />
         ) : !user ? (

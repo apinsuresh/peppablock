@@ -3,9 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, Moon, Search, ShoppingBag, Sun } from "lucide-react";
+import { Clapperboard, Heart, Search, ShoppingBag } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { useTheme } from "@/context/ThemeContext";
 import { BrandWordmark } from "@/components/layout/BrandWordmark";
 
 const DESKTOP_LINKS = [
@@ -21,7 +20,6 @@ export function Header() {
   const isHomePage = pathname === "/";
   const { cartCount, wishlistCount, openCartDrawer, openSearch, isHydrated } =
     useStore();
-  const { isDark, toggleTheme } = useTheme();
 
   return (
     <header
@@ -46,19 +44,13 @@ export function Header() {
             <Search className="h-[20px] w-[20px]" strokeWidth={1.8} />
           </button>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
+          <Link
+            href="/reels"
             className="flex h-9 w-9 items-center justify-center rounded-full text-brand-charcoal transition-colors hover:bg-brand-light-grey focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            aria-pressed={isDark}
+            aria-label="Product Reels"
           >
-            {isDark ? (
-              <Sun className="h-[18px] w-[18px] text-[#FFD166]" strokeWidth={1.9} />
-            ) : (
-              <Moon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-            )}
-          </button>
+            <Clapperboard className="h-[19px] w-[19px]" strokeWidth={1.85} />
+          </Link>
         </div>
 
         <Link
