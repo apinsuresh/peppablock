@@ -58,9 +58,8 @@ export default function ReelsPage() {
     showToast,
   } = useStore();
 
-  // Start muted for instant guaranteed smooth autoplay on every browser;
-  // user taps the prominent Sound button (or top-right icon) once for audio.
-  const [muted, setMuted] = useState(true);
+  // Auto-play WITH sound by default (navigation click from header allows unmuted autoplay in browsers)
+  const [muted, setMuted] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [pausedId, setPausedId] = useState<string | null>(null);
   const [bufferingMap, setBufferingMap] = useState<Record<string, boolean>>({});
@@ -105,12 +104,21 @@ export default function ReelsPage() {
         const playPromise = vid.play();
         if (playPromise !== undefined) {
           playPromise.catch(() => {
-            // If unmuted autoplay is blocked, fall back smoothly to muted
-            if (!vid.muted) {
-              vid.muted = true;
-              setMuted(true);
-              vid.play().catch(() => {});
-            }
+            // If direct page refresh blocked unmuted autoplay, start muted
+            // and automatically unmute on the user's first touch anywhere.
+            vid.muted = true;
+            vid.play().catch(() => {});
+            const unlockAudio = () => {
+              const current = videoRefs.current[reel.id];
+              if (current && !muted) {
+                current.muted = false;
+                current.play().catch(() => {});
+              }
+              window.removeEventListener("pointerdown", unlockAudio);
+              window.removeEventListener("keydown", unlockAudio);
+            };
+            window.addEventListener("pointerdown", unlockAudio, { once: true });
+            window.addEventListener("keydown", unlockAudio, { once: true });
           });
         }
       } else {
@@ -191,18 +199,6 @@ export default function ReelsPage() {
           )}
         </button>
       </div>
-
-      {/* Prominent one-tap sound pill while muted */}
-      {muted ? (
-        <button
-          type="button"
-          onClick={handleToggleMute}
-          className="fixed left-1/2 top-[max(64px,calc(env(safe-area-inset-top)+50px))] z-50 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#E50924] px-4 py-1.5 text-xs font-bold text-white shadow-lg"
-        >
-          <Volume2 className="h-3.5 w-3.5" />
-          <span>Tap for Sound</span>
-        </button>
-      ) : null}
 
       {/* Vertical snap-scrolling Reels feed */}
       <div
