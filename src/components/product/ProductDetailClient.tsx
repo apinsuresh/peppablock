@@ -18,7 +18,7 @@ import {
   Truck,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { formatINR } from "@/services/cartService";
+import { formatINR, initiateShopifyCheckout } from "@/services/cartService";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductImageCarousel } from "@/components/product/ProductImageCarousel";
 import type { Product } from "@/types/commerce";
@@ -55,7 +55,7 @@ export function ProductDetailClient({
   const saved = isHydrated && isWishlisted(product.id);
 
   const handleAddToCart = () => {
-    addToCart(
+    void addToCart(
       product.id,
       quantity,
       activeVariant?.id,
@@ -64,17 +64,34 @@ export function ProductDetailClient({
     );
   };
 
-  const handleBuyNow = () => {
-    addToCart(
-      product.id,
-      quantity,
-      activeVariant?.id,
-      activeVariant?.label,
-      false
-    );
-    showToast(
-      "Added to cart — connect Shopify Checkout to complete live payment."
-    );
+  const handleBuyNow = async () => {
+    const variantId = activeVariant?.id ?? product.variants?.[0]?.id ?? product.id;
+    try {
+      const res = await initiateShopifyCheckout(
+        [
+          {
+            productId: product.id,
+            variantId,
+            variantLabel: activeVariant?.label,
+            quantity,
+          },
+        ],
+        [product]
+      );
+      if (res.mode !== "shopify" || !res.checkoutUrl) {
+        throw new Error(
+          res.message ||
+            "Unable to start Shopify Checkout. Ensure this product is published to Kaayaa Headless."
+        );
+      }
+      window.location.assign(res.checkoutUrl);
+    } catch (err) {
+      showToast(
+        err instanceof Error
+          ? err.message
+          : "Unable to start Shopify Checkout right now."
+      );
+    }
   };
 
   const handleShare = async () => {

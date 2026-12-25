@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { SearchOverlay } from "@/components/search/SearchOverlay";
 import { Toast } from "@/components/ui/Toast";
+import { getAllProducts } from "@/services/productService";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -51,16 +52,18 @@ export const viewport: Viewport = {
   themeColor: "#FFFFFF",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialCatalog = await getAllProducts();
+
   return (
     <html lang="en" className={inter.variable}>
       <body className="flex min-h-screen flex-col bg-brand-white text-brand-charcoal antialiased">
         <ThemeProvider>
-          <StoreProvider>
+          <StoreProvider initialCatalog={initialCatalog}>
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />

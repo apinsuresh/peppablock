@@ -6,7 +6,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Search, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { searchProductsSync } from "@/services/productService";
+import { searchProductsSync } from "@/services/productSearch";
 import { formatINR } from "@/services/cartService";
 
 const QUICK_TERMS = [

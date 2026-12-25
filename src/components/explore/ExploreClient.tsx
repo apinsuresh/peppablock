@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Bookmark, Eye, Layers, Search, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { searchProductsSync } from "@/services/productService";
+import { searchProductsSync } from "@/services/productSearch";
 import { formatINR } from "@/services/cartService";
 import type { CategoryItem, CategorySlug, Product } from "@/types/commerce";
 

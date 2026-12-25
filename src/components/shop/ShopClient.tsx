@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { CategoryStories } from "@/components/navigation/CategoryStories";
 import { ProductCard } from "@/components/product/ProductCard";
-import { searchProductsSync } from "@/services/productService";
+import { searchProductsSync } from "@/services/productSearch";
 import type { CategoryItem, CategorySlug, Product } from "@/types/commerce";
 
 interface ShopClientProps {

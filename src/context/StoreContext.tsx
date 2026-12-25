@@ -8,7 +8,6 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { MOCK_PRODUCTS } from "@/data/products";
 import {
   calculateShipping,
   calculateSubtotal,
@@ -25,6 +24,7 @@ import type {
 const CART_STORAGE_KEY = "peppablock_cart_v1";
 const WISHLIST_STORAGE_KEY = "peppablock_wishlist_v1";
 const DISCOUNT_STORAGE_KEY = "peppablock_discount_v1";
+const SHOPIFY_CART_ID_KEY = "kaayaa_shopify_cart_id_v1";
 
 interface ToastMessage {
   id: number;
@@ -34,6 +34,7 @@ interface ToastMessage {
 interface StoreContextValue {
   catalog: Product[];
   cart: CartItem[];
+  shopifyCartId: string | null;
   resolvedCart: ResolvedCartItem[];
   cartCount: number;
   cartSubtotal: number;
@@ -58,7 +59,7 @@ interface StoreContextValue {
     variantId?: string,
     variantLabel?: string,
     openDrawer?: boolean
-  ) => void;
+  ) => Promise<void>;
   removeFromCart: (productId: string, variantId?: string) => void;
   updateCartQuantity: (
     productId: string,
@@ -82,8 +83,16 @@ function getCartKey(productId: string, variantId?: string): string {
   return `${productId}__${variantId ?? "default"}`;
 }
 
-export function StoreProvider({ children }: { children: React.ReactNode }) {
+export function StoreProvider({
+  children,
+  initialCatalog = [],
+}: {
+  children: React.ReactNode;
+  initialCatalog?: Product[];
+}) {
+  const catalog = initialCatalog;
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [shopifyCartId, setShopifyCartId] = useState<string | null>(null);
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [appliedDiscountCode, setAppliedDiscountCode] = useState<string | null>(
     null
@@ -109,6 +118,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const savedDiscount = window.localStorage.getItem(DISCOUNT_STORAGE_KEY);
       if (savedDiscount) {
         setAppliedDiscountCode(savedDiscount);
+      }
+      const savedShopifyCartId = window.localStorage.getItem(SHOPIFY_CART_ID_KEY);
+      if (savedShopifyCartId) {
+        setShopifyCartId(savedShopifyCartId);
       }
     } catch {
       // Ignore malformed storage data
@@ -151,6 +164,37 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
   }, [appliedDiscountCode, isHydrated]);
 
+  // Persist Shopify Cart ID
+  useEffect(() => {
+    if (!isHydrated) return;
+    try {
+      if (shopifyCartId) {
+        window.localStorage.setItem(SHOPIFY_CART_ID_KEY, shopifyCartId);
+      } else {
+        window.localStorage.removeItem(SHOPIFY_CART_ID_KEY);
+      }
+    } catch {
+      // Ignore quota errors
+    }
+  }, [shopifyCartId, isHydrated]);
+
+  // Verify existing Shopify cart ID hasn't expired
+  useEffect(() => {
+    if (!isHydrated || !shopifyCartId) return;
+    fetch(`/api/cart?cartId=${encodeURIComponent(shopifyCartId)}`, {
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.cart === null) {
+          setShopifyCartId(null);
+        }
+      })
+      .catch(() => {
+        // Ignore transient network errors during background verification
+      });
+  }, [isHydrated, shopifyCartId]);
+
   // Auto-dismiss toast
   useEffect(() => {
     if (!toast) return;
@@ -163,50 +207,122 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const addToCart = useCallback(
-    (
+    async (
       productId: string,
       quantity = 1,
       variantId?: string,
       variantLabel?: string,
       openDrawer = true
     ) => {
-      const product = MOCK_PRODUCTS.find((p) => p.id === productId);
-      if (!product) return;
+      const product = catalog.find((p) => p.id === productId);
+      if (!product) {
+        showToast("Product not found in the active Shopify catalog.");
+        return;
+      }
 
       const resolvedVariantId = variantId ?? product.variants?.[0]?.id;
       const resolvedVariantLabel =
         variantLabel ?? product.variants?.[0]?.label;
 
-      setCart((prev) => {
-        const targetKey = getCartKey(productId, resolvedVariantId);
-        const existingIndex = prev.findIndex(
-          (item) => getCartKey(item.productId, item.variantId) === targetKey
+      if (
+        !resolvedVariantId ||
+        !resolvedVariantId.startsWith("gid://shopify/ProductVariant/")
+      ) {
+        showToast(
+          "This item is not linked to a live Shopify variant. Publish products to Kaayaa Headless and refresh."
         );
-        if (existingIndex >= 0) {
-          const next = [...prev];
-          next[existingIndex] = {
-            ...next[existingIndex],
-            quantity: Math.min(20, next[existingIndex].quantity + quantity),
-          };
-          return next;
-        }
-        return [
-          ...prev,
-          {
-            productId,
-            variantId: resolvedVariantId,
-            variantLabel: resolvedVariantLabel,
-            quantity: Math.min(20, quantity),
-          },
-        ];
-      });
+        return;
+      }
 
-      showToast(`Added ${product.shortTitle} to cart`);
-      if (openDrawer) {
-        setIsCartDrawerOpen(true);
+      const safeQty = Math.min(20, Math.max(1, Math.floor(quantity || 1)));
+
+      try {
+        let res: Response;
+        if (!shopifyCartId) {
+          res = await fetch("/api/cart", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            cache: "no-store",
+            body: JSON.stringify({
+              lines: [
+                {
+                  merchandiseId: resolvedVariantId,
+                  quantity: safeQty,
+                },
+              ],
+            }),
+          });
+        } else {
+          res = await fetch("/api/cart/lines", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            cache: "no-store",
+            body: JSON.stringify({
+              cartId: shopifyCartId,
+              lines: [
+                {
+                  merchandiseId: resolvedVariantId,
+                  quantity: safeQty,
+                },
+              ],
+            }),
+          });
+        }
+
+        const data = (await res.json().catch(() => ({}))) as {
+          cart?: { id?: string; checkoutUrl?: string };
+          error?: string;
+        };
+
+        if (!res.ok || !data.cart?.id) {
+          if (shopifyCartId && res.status >= 400 && res.status < 500) {
+            setShopifyCartId(null);
+          }
+          showToast(
+            data.error ?? "Shopify could not add this item to your cart."
+          );
+          return;
+        }
+
+        setShopifyCartId(data.cart.id);
+
+        setCart((prev) => {
+          const targetKey = getCartKey(productId, resolvedVariantId);
+          const existingIndex = prev.findIndex(
+            (item) => getCartKey(item.productId, item.variantId) === targetKey
+          );
+          if (existingIndex >= 0) {
+            const next = [...prev];
+            next[existingIndex] = {
+              ...next[existingIndex],
+              quantity: Math.min(20, next[existingIndex].quantity + safeQty),
+            };
+            return next;
+          }
+          return [
+            ...prev,
+            {
+              productId,
+              variantId: resolvedVariantId,
+              variantLabel: resolvedVariantLabel,
+              quantity: safeQty,
+            },
+          ];
+        });
+
+        showToast("Added to cart");
+        if (openDrawer) {
+          setIsCartDrawerOpen(true);
+        }
+      } catch (err) {
+        showToast(
+          err instanceof Error
+            ? err.message
+            : "Network error while adding item to Shopify cart."
+        );
       }
     },
-    [showToast]
+    [catalog, shopifyCartId, showToast]
   );
 
   const removeFromCart = useCallback(
@@ -246,6 +362,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const clearCart = useCallback(() => {
     setCart([]);
+    setShopifyCartId(null);
     setAppliedDiscountCode(null);
     showToast("Cart cleared");
   }, [showToast]);
@@ -286,8 +403,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const resolvedCart = useMemo(
-    () => resolveCartItems(cart, MOCK_PRODUCTS),
-    [cart]
+    () => resolveCartItems(cart, catalog),
+    [cart, catalog]
   );
   const cartCount = useMemo(
     () => resolvedCart.reduce((sum, item) => sum + item.quantity, 0),
@@ -328,16 +445,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [showToast]);
 
   const wishlistProducts = useMemo(() => {
-    const byId = new Map(MOCK_PRODUCTS.map((p) => [p.id, p]));
+    const byId = new Map(catalog.map((p) => [p.id, p]));
     return wishlist
       .map((id) => byId.get(id))
       .filter((p): p is Product => Boolean(p));
-  }, [wishlist]);
+  }, [wishlist, catalog]);
 
   const value = useMemo<StoreContextValue>(
     () => ({
-      catalog: MOCK_PRODUCTS,
+      catalog,
       cart,
+      shopifyCartId,
       resolvedCart,
       cartCount,
       cartSubtotal,
@@ -368,7 +486,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       showToast,
     }),
     [
+      catalog,
       cart,
+      shopifyCartId,
       resolvedCart,
       cartCount,
       cartSubtotal,

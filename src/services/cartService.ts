@@ -1,4 +1,3 @@
-import { isShopifyConfigured } from "@/services/shopifyClient";
 import type {
   AppliedDiscount,
   CartItem,
@@ -232,9 +231,8 @@ export function validateCartItems(
 }
 
 /**
- * Prepares a Shopify Storefront Checkout handoff.
- * In mock mode (before Shopify credentials are connected), routes to `/checkout`
- * which clearly labels the preview state without collecting payment details.
+ * Prepares and creates a Shopify Storefront Checkout via server-side POST /api/checkout.
+ * Never exposes private credentials in client code.
  */
 export async function initiateShopifyCheckout(
   items: CartItem[],
@@ -255,25 +253,32 @@ export async function initiateShopifyCheckout(
   }));
   const discountCodes = discountCode ? [discountCode.trim().toUpperCase()] : [];
 
-  if (isShopifyConfigured()) {
-    // Future phase: call a server-side route (e.g. POST /api/checkout)
-    // that executes Shopify's `cartCreate` mutation with private credentials
-    // and returns the authoritative `checkoutUrl`.
+  const res = await fetch("/api/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    cache: "no-store",
+    body: JSON.stringify({ lines, discountCodes }),
+  });
+
+  const data = (await res.json().catch(() => ({}))) as {
+    mode?: "mock" | "shopify";
+    checkoutUrl?: string;
+    message?: string;
+    error?: string;
+  };
+
+  if (!res.ok || !data.checkoutUrl) {
     throw new Error(
-      "Shopify credentials detected, but server-side /api/checkout route is not wired yet."
+      data.error ?? "Unable to initialize Shopify Checkout right now."
     );
   }
 
-  // Brief delay for realistic button loading state & duplicate-submit protection
-  await new Promise((resolve) => setTimeout(resolve, 450));
-
   return {
-    mode: "mock",
-    checkoutUrl: "/checkout",
+    mode: data.mode ?? "mock",
+    checkoutUrl: data.checkoutUrl,
     lineCount: lines.reduce((sum, l) => sum + l.quantity, 0),
     lines,
     discountCodes,
-    message:
-      "Cart validated. Redirecting to Shopify Checkout handoff preview.",
+    message: data.message ?? "Redirecting to checkout.",
   };
 }

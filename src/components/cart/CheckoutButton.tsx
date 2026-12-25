@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2, Lock } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { initiateShopifyCheckout } from "@/services/cartService";
@@ -19,7 +18,6 @@ export function CheckoutButton({
   label = "PROCEED TO CHECKOUT",
   className = "",
 }: CheckoutButtonProps) {
-  const router = useRouter();
   const { cart, catalog, cartDiscount, showToast } = useStore();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitGuardRef = useRef(false);
@@ -35,12 +33,14 @@ export function CheckoutButton({
         catalog,
         cartDiscount?.code
       );
-      onBeforeNavigate?.();
-      if (preparation.mode === "shopify") {
-        window.location.assign(preparation.checkoutUrl);
-      } else {
-        router.push(preparation.checkoutUrl);
+      if (preparation.mode !== "shopify" || !preparation.checkoutUrl) {
+        throw new Error(
+          preparation.message ||
+            "Unable to initialize live Shopify Checkout. Ensure your products are published to the Kaayaa Headless sales channel."
+        );
       }
+      onBeforeNavigate?.();
+      window.location.assign(preparation.checkoutUrl);
     } catch (err) {
       const message =
         err instanceof Error
